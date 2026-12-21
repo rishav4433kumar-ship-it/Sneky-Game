@@ -8,11 +8,10 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <link rel="apple-touch-icon" href="./logo.svg" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Splash / Start Screen (जैसे पहले स्क्रीनशॉट में है, लेकिन Grammar Pro के साथ) -->
     <section class="splash-screen" id="splashScreen">
       <div class="splash-card">
         <img src="./logo.svg" alt="Grammar Pro Logo" class="splash-logo" />
@@ -24,7 +23,7 @@
           <div class="stat-box"><strong>54+</strong><span>Lessons</span></div>
           <div class="stat-box"><strong>270+</strong><span>Practice</span></div>
         </div>
-        <button type="button" class="start-btn" id="startBtn">सीखना शुरू करें →</button>
+        <button type="button" class="start-btn" id="startBtn" onclick="window.gpStart && window.gpStart()">सीखना शुरू करें →</button>
       </div>
     </section>
 
@@ -145,6 +144,15 @@
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <script>
+    window.gpStart = function () {
+      var s = document.getElementById("splashScreen");
+      var m = document.getElementById("appMain");
+      if (s) s.classList.add("hidden");
+      if (m) m.classList.remove("hidden");
+      if (typeof window.renderHome === "function") window.renderHome();
+    };
+  </script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
